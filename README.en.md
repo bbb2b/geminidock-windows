@@ -65,7 +65,7 @@ geminidock-windows/
 ├── gemini-uia-helper.ps1   # PowerShell UIAutomation helper (replaces Swift AX helper)
 ├── config/selectors.json   # UIA selectors (for real-machine calibration)
 ├── install.ps1             # install / self-check (idempotent)
-├── setup-agent.ps1         # register MCP with codex / claude / cursor / antigravity
+├── setup-agent.ps1         # register MCP with codex / claude / cursor / antigravity / dsh / vscode
 ├── README.md               # 中文文档
 ├── README.en.md            # English documentation
 └── docs/reference.md       # CLI / exit codes / MCP / architecture reference
@@ -97,10 +97,22 @@ The installer validates dependency files, probes Python and Gemini.exe, optional
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\setup-agent.ps1 -Agent all
-# or a single one: -Agent codex | claude | cursor | antigravity
+# or a single one: -Agent codex | claude | cursor | antigravity | dsh | vscode
+# aliases: dsh=deepseek, vscode=copilot
 ```
 
-Idempotently writes a `gemini-app` MCP entry into `%USERPROFILE%\.codex\config.toml` / `.claude.json` / `.cursor\mcp.json` / `.gemini\config\mcp_config.json`, backing up each file as `.bak` before modification. Restart the host to take effect.
+Idempotently writes a `gemini-app` MCP entry per host (entry point is always the bundled `gemini-mcp.cmd`), backing up each file as `.bak`:
+
+| `-Agent` | Config file |
+|---|---|
+| `codex` | `%USERPROFILE%\.codex\config.toml` |
+| `claude` | `%USERPROFILE%\.claude.json` |
+| `cursor` | `%USERPROFILE%\.cursor\mcp.json` |
+| `antigravity` | `%USERPROFILE%\.gemini\config\mcp_config.json` |
+| `dsh` / `deepseek` | `%USERPROFILE%\.dsh\cordis.patch.yml` (override with `DSH_HOME`; marker block replaced idempotently, restart dsh) |
+| `vscode` / `copilot` | `%APPDATA%\Code\User\mcp.json` and `%APPDATA%\Code - Insiders\User\mcp.json` when present, plus Copilot Skill installed to `%USERPROFILE%\.copilot\skills\gemini-app` (reload window) |
+
+Restart or reload the host to take effect. `-Agent all` registers every detected host.
 
 ### 5.3 CLI dispatch
 

@@ -65,7 +65,7 @@ geminidock-windows/
 ├── gemini-uia-helper.ps1   # PowerShell UIAutomation 助手（替代 Swift AX helper）
 ├── config/selectors.json   # UIA 控件选择器（真机校准用）
 ├── install.ps1             # 安装 / 自检（幂等）
-├── setup-agent.ps1         # 注册 MCP 到 codex / claude / cursor / antigravity
+├── setup-agent.ps1         # 注册 MCP 到 codex / claude / cursor / antigravity / dsh / vscode
 ├── README.md
 └── docs/reference.md       # CLI / 退出码 / MCP / 架构参考
 ```
@@ -96,10 +96,22 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -AddPath
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\setup-agent.ps1 -Agent all
-# 或单个：-Agent codex | claude | cursor | antigravity
+# 或单个：-Agent codex | claude | cursor | antigravity | dsh | vscode
+# 别名：dsh=deepseek，vscode=copilot
 ```
 
-在 `%USERPROFILE%\.codex\config.toml` / `.claude.json` / `.cursor\mcp.json` / `.gemini\config\mcp_config.json` 幂等写入 `gemini-app` MCP 条目，改动前自动备份 `.bak`。重启宿主生效。
+按宿主幂等写入 `gemini-app` MCP 条目（入口统一为仓库内的 `gemini-mcp.cmd`），改动前自动备份 `.bak`：
+
+| `-Agent` | 配置文件 |
+|---|---|
+| `codex` | `%USERPROFILE%\.codex\config.toml` |
+| `claude` | `%USERPROFILE%\.claude.json` |
+| `cursor` | `%USERPROFILE%\.cursor\mcp.json` |
+| `antigravity` | `%USERPROFILE%\.gemini\config\mcp_config.json` |
+| `dsh` / `deepseek` | `%USERPROFILE%\.dsh\cordis.patch.yml`（`DSH_HOME` 可覆盖；标记块幂等替换，重启 dsh 生效） |
+| `vscode` / `copilot` | `%APPDATA%\Code\User\mcp.json` 与 `%APPDATA%\Code - Insiders\User\mcp.json`（存在则写），并安装 Copilot Skill 到 `%USERPROFILE%\.copilot\skills\gemini-app`（重载窗口生效） |
+
+重启或重载宿主生效。`-Agent all` 会按检测到的宿主自动接入。
 
 ### 5.3 CLI 派发
 

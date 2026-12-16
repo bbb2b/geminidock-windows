@@ -1,0 +1,117 @@
+{
+  "_note": "Windows Gemini 桌面 App 的 UIA 控件选择器。首次使用请先运行 gemini-app-run dump，按输出的 name/id/class 校准本文件。",
+  "window_name_contains": [
+    "Gemini"
+  ],
+  "task_mode_button": [
+    {
+      "name": "Task",
+      "type": "Button"
+    },
+    {
+      "name": "任务",
+      "type": "Button"
+    },
+    {
+      "name_contains": "Task",
+      "type": "Button"
+    }
+  ],
+  "new_task_button": [
+    {
+      "name": "New task",
+      "type": "Button"
+    },
+    {
+      "name": "新任务",
+      "type": "Button"
+    },
+    {
+      "name_contains": "New chat",
+      "type": "Button"
+    }
+  ],
+  "composer_edit": [
+    {
+      "automation_id": "composer"
+    },
+    {
+      "type": "Edit"
+    },
+    {
+      "name_contains": "Ask Gemini"
+    }
+  ],
+  "send_button": [
+    {
+      "name": "Send",
+      "type": "Button"
+    },
+    {
+      "name": "发送",
+      "type": "Button"
+    },
+    {
+      "automation_id": "send-button"
+    }
+  ],
+  "stop_button": [
+    {
+      "name": "Stop",
+      "type": "Button"
+    },
+    {
+      "name": "停止",
+      "type": "Button"
+    }
+  ],
+  "folder_attach": [
+    {
+      "name": "Add files",
+      "type": "Button"
+    },
+    {
+      "name": "添加文件",
+      "type": "Button"
+    },
+    {
+      "name_contains": "folder"
+    }
+  ],
+  "model_button": [
+    {
+      "name": "Model",
+      "type": "Button"
+    },
+    {
+      "name": "模型",
+      "type": "Button"
+    },
+    {
+      "name_contains": "2.5"
+    }
+  ],
+  "confirm_button": [
+    {
+      "name": "Continue",
+      "type": "Button"
+    },
+    {
+      "name": "继续",
+      "type": "Button"
+    },
+    {
+      "name": "OK",
+      "type": "Button"
+    }
+  ],
+  "sidebar_item": [
+    {
+      "type": "ListItem"
+    },
+    {
+      "type": "Button",
+      "name_contains": "·"
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 <!-- dsh-ignore -->
 # GeminiDock for Windows
 
+**中文** | [English](README.en.md)
+
 把 **Windows 版 Gemini 桌面 App 的 Task 模式** 当成一台纯后台 CLI / MCP 帮手来用：通过 Windows UI Automation 读写 Gemini 窗口，在项目目录的 `.gemini-task/<task_id>/` 里用 `brief.md` → `result.md`（末行 `DONE`）完成交接，全程尽量做到零弹窗、零抢焦点。
 
 这是 macOS 版 geminidock 的 Windows 移植：Swift + AX 助手换成 PowerShell 5.1 + UIAutomation，POSIX 依赖（`fcntl` / `os.kill` / `start_new_session` / 硬编码路径）统一收敛到 `win_compat.py` 一层。
